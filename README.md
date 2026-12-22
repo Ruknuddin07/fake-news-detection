@@ -1,8 +1,12 @@
 # Fake News Detection
 
-An AI/ML portfolio project for Ruknuddin07, BE CSE (AI & ML), class of 2027.
-
 Train a TF-IDF and logistic regression pipeline. Evaluation fits the vectorizer on a seeded stratified training split, then reports the held-out confusion matrix, balanced accuracy, and macro F1.
+
+## Run the demo
+
+Evaluate the classifier on a held-out subset of the small example dataset. The output includes a confusion matrix and macro F1.
+
+Use the Run button in your editor or `python app.py` after installing the dependencies. The demo works from any working directory. Use `python app.py --help` to see the options for your own inputs.
 
 ## Setup
 
@@ -16,6 +20,12 @@ Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin
 
 ```bash
 python -m pip install -r requirements.txt
+python app.py
+```
+
+## Example with explicit arguments
+
+```bash
 python app.py --text "Secret miracle cure suppressed by unnamed insiders"
 python app.py --evaluate
 python -m unittest discover -v

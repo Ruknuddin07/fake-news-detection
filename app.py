@@ -1,6 +1,7 @@
 """Fake News Detection command-line demo."""
 
 import argparse
+import sys
 import csv
 import json
 from pathlib import Path
@@ -17,8 +18,8 @@ LABELS = ["reliable", "unreliable"]
 def load_data(path):
     with path.open(encoding="utf-8", newline="") as source:
         rows = list(csv.DictReader(source))
-    texts = [row["text"].strip() for row in rows]
-    labels = [row["label"].strip() for row in rows]
+    texts = [(row.get("text") or "").strip() for row in rows]
+    labels = [(row.get("label") or "").strip() for row in rows]
     if not all(texts) or set(labels) != set(LABELS):
         raise ValueError("Provide nonempty texts and both supported labels.")
     if len({text.casefold() for text in texts}) != len(texts):
@@ -41,13 +42,17 @@ def evaluate(texts, labels):
                 macro_f1=f1_score(y_test, predicted, average="macro"))
 
 
-def main():
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path(__file__).parent / "data/news.csv")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--text")
     action.add_argument("--evaluate", action="store_true")
-    args = parser.parse_args()
+    if not argv:
+        argv = ["--evaluate"]
+    args = parser.parse_args(argv)
     try:
         texts, labels = load_data(args.data)
         if args.evaluate:
