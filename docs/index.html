@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline classifier · Khuzaima Ruknuddin</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body style="--accent:#ffb78e">
+<main>
+<header><a href="https://github.com/Ruknuddin07"><span class="logo">KR</span>Khuzaima Ruknuddin</a><a href="https://github.com/Ruknuddin07/fake-news-detection">View source ↗</a></header>
+<div class="intro"><span class="tag">INTERACTIVE DEMO &nbsp; / &nbsp; LOGISTIC REGRESSION</span>
+<h1>Headline classifier</h1><p>Try a headline and see how its wording compares with 24 training examples. This small model cannot verify facts.</p></div>
+<div class="grid">
+<section><h2>Try a headline</h2>
+<div class="chips" id="presets"></div>
+<div><label for="text">Headline text</label><textarea id="text" maxlength="500"></textarea></div>
+<p>Try replacing a word and watch the model scores change.</p></section>
+<section><small>MODEL SCORES</small><div id="result" class="stack" aria-live="polite"></div></section>
+</div>
+<footer><p>This educational demo uses the Python model’s exported vocabulary and coefficients. Only wording is scored. Check real claims against independent sources.</p><a href="https://github.com/Ruknuddin07/fake-news-detection#readme">Run the Python app ↗</a></footer>
+</main>
+</body>
+</html>
